@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Something Special ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+
+            background: linear-gradient(
+                135deg,
+                #ffe4ec,
+                #ffd1df,
+                #fff0f5,
+                #ffc6d9
+            );
+
+            background-size: 300% 300%;
+            animation: gradient 12s ease infinite;
+
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            padding: 45px 25px;
+            width: 90%;
+            max-width: 550px;
+
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 25px;
+
+            box-shadow: 0 15px 50px rgba(214, 100, 140, 0.12);
+
+            position: relative;
+            z-index: 2;
+
+            animation: appear 1.5s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            font-size: 38px;
+            margin-bottom: 20px;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 6vw, 43px);
+            font-weight: 500;
+            color: #a34468;
+            margin-bottom: 18px;
+        }
+
+        .message {
+            font-size: 14px;
+            font-weight: 300;
+            color: #92546d;
+            line-height: 1.9;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: #c0527c;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        .divider {
+            width: 55px;
+            height: 2px;
+            background: #d98aa8;
+            margin: 25px auto;
+            border-radius: 10px;
+        }
+
+        .footer {
+            font-size: 11px;
+            color: #ad7188;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Floating little hearts */
+
+        .floating-heart {
+            position: absolute;
+            bottom: -30px;
+            color: rgba(210, 91, 135, 0.45);
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.8;
+            }
+
+            85% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(35deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heart">♡</div>
+
+        <h1>Website Under Construction</h1>
+
+        <p class="message">
+            Something beautiful is being created.<br>
+            A little patience, a little love,<br>
+            and a special surprise is on its way.
+        </p>
+
+        <div class="name">
+            Made with love for Sayantani
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="footer">
+            Coming Soon · With Love ♡
+        </p>
+
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+
+            heart.classList.add("floating-heart");
+
+            const hearts = ["♡", "♥", "💕"];
+            heart.innerHTML = hearts[
+                Math.floor(Math.random() * hearts.length)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (10 + Math.random() * 15) + "px";
+            heart.style.animationDuration = (8 + Math.random() * 8) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 16000);
+        }
+
+        setInterval(createHeart, 700);
+    </script>
+
+</body>
+</html>
